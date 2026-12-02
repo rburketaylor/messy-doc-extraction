@@ -1,13 +1,32 @@
-# doc-extract
+# Messy Document Extraction
 
-Dirty-to-clean synthetic-data SFT/QLoRA extraction pipeline — a hands-on learning project.
+**End-to-end dirty-to-clean invoice extraction pipeline:** synthetic data generation → teacher labeling → QLoRA VLM fine-tuning → field-level gold evaluation.
 
-> The process is the product: mastery of the end-to-end fine-tuning loop is the goal; a working
-> model is a bonus.
+This repo demonstrates the full applied fine-tuning loop on a realistic document-AI problem:
 
-This project practices the full fine-tuning loop: generate realistic *dirty* synthetic invoices,
-label them to clean JSON with a strong teacher (DeepSeek V4 Flash), QLoRA-fine-tune a small open
-vision-language model (Liquid LFM2.5-VL-1.6B-Extract), and evaluate field-level extraction vs gold.
+1. Generate self-consistent synthetic invoices with Faker across four markdown template families.
+2. Apply label-preserving corruptions (date/amount reformatting, boilerplate, reordering) and verify
+   with an invariant test that value tokens survive.
+3. Label dirty invoices to clean JSON with a strong teacher model (DeepSeek V4 Flash), including
+   retry/repair/quarantine handling.
+4. Re-validate, deterministically split, and build strict-JSON SFT records.
+5. Fine-tune a small open vision-language model (`LiquidAI/LFM2.5-VL-1.6B-Extract`) with 4-bit NF4
+   QLoRA (TRL SFTTrainer + PEFT).
+6. Evaluate base vs. fine-tuned models with a three-layer gate: parse → schema → canonicalized-leaf
+   micro-F1, Hungarian line-item matching, and paired bootstrap confidence intervals.
+
+## What This Demonstrates
+
+- **Applied ML engineering:** synthetic data design, teacher/student distillation, QLoRA training,
+  and evaluation harnesses — not just notebook fine-tuning.
+- **Evaluation discipline:** field-level micro-F1, line-item matching, and paired bootstrap CI rather
+  than a single aggregate score.
+- **Reproducible workflow:** one console command (`doc-extract`) and Make targets for every stage,
+  plus fast local checks that need no API key or GPU (`make check`, `make doctor`).
+
+> **Scope:** built as a learning project to practice the end-to-end fine-tuning loop; the pipeline,
+> tests, and evaluation harness are the deliverable. Results are written to `artifacts/metrics.json`
+> and `artifacts/comparison_metrics.json` when run on a CUDA GPU.
 
 ## Setup
 
