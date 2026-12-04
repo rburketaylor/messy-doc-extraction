@@ -59,9 +59,8 @@ EXTRACT_MODEL_ID = "LiquidAI/LFM2.5-VL-1.6B-Extract"
 
 # Backwards-compatible default for the original single-student pipeline.
 STUDENT_MODEL_ID = EXTRACT_MODEL_ID
-# "main" for an iterative learning run; for a strictly reproducible run, capture the resolved
-# commit SHA (model.config._commit_hash at load time) into the split manifest and pin it here.
-STUDENT_REVISION = "main"
+# Immutable Hugging Face commit for LiquidAI/LFM2.5-VL-1.6B-Extract (resolved 2026-12-31).
+STUDENT_REVISION = "21073aa65b326c125ceb07d80fa08900bc2eb0d9"
 TEACHER_MODEL_ID = "deepseek-v4-flash"
 DEEPSEEK_BASE_URL = "https://api.deepseek.com"  # NOTE: no /v1 (research-verified)
 

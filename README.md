@@ -1,8 +1,8 @@
 # Messy Document Extraction
 
-**End-to-end dirty-to-clean invoice extraction pipeline:** synthetic data generation → teacher labeling → QLoRA VLM fine-tuning → field-level gold evaluation.
+**Dirty-to-clean invoice extraction pipeline (code complete; live run not yet performed):** synthetic data generation → teacher labeling → QLoRA VLM fine-tuning → field-level gold evaluation.
 
-This repo demonstrates the full applied fine-tuning loop on a realistic document-AI problem:
+This repo implements the full applied fine-tuning loop on a realistic document-AI problem:
 
 1. Generate self-consistent synthetic invoices with Faker across four markdown template families.
 2. Apply label-preserving corruptions (date/amount reformatting, boilerplate, reordering) and verify
@@ -24,15 +24,19 @@ This repo demonstrates the full applied fine-tuning loop on a realistic document
 - **Reproducible workflow:** one console command (`doc-extract`) and Make targets for every stage,
   plus fast local checks that need no API key or GPU (`make check`, `make doctor`).
 
-> **Scope:** built as a learning project to practice the end-to-end fine-tuning loop; the pipeline,
-> tests, and evaluation harness are the deliverable. Results are written to `artifacts/metrics.json`
-> and `artifacts/comparison_metrics.json` when run on a CUDA GPU.
+> **Status:** the pipeline code, tests, and evaluation harness are complete. The live
+> teacher-labeling run against the DeepSeek API and the CUDA GPU training/evaluation run have not
+> yet been performed, so no run metrics or artifacts are committed. When those runs are executed,
+> results will be written to `artifacts/metrics.json` and `artifacts/comparison_metrics.json`.
+>
+> **Scope:** built as a learning project to practice the fine-tuning loop. Training in this phase
+> is text-only; the `-VL` image/vision path is unused (see `src/doc_extract/train.py`).
 
 ## Setup
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
-pip install -e .[dev]
+pip install -e '.[dev]'
 ```
 
 Set `DEEPSEEK_API_KEY` only when running the teacher-labeling stage. The CLI automatically loads
@@ -70,7 +74,7 @@ make prepare   # deterministic train/test split -> data/sft
 make train     # QLoRA SFT -> artifacts/checkpoints/{adapter,merged}
 make evaluate  # base vs fine-tuned -> artifacts/metrics.json
 make all       # the whole loop
-make baseline  # evaluate the base model only (no training)
+make baseline  # evaluate the base model only on the gold test split (no training, no API key)
 ```
 
 Active-learning LiquidAI base-vs-extract study:
@@ -115,4 +119,5 @@ of truth (teacher validation, eval canonicalization, and synthetic generation al
 6. **evaluate** — 3-layer gate (parse -> schema -> canonicalized-leaf micro-F1), Hungarian line
    items, paired bootstrap CI proving the fine-tuned model beats the base.
 
-See `docs/REFLECTION.md` for the per-stage learning reflection (the real deliverable).
+See `docs/REFLECTION_TEMPLATE.md` for the per-stage learning reflection template to fill in after
+the live run.

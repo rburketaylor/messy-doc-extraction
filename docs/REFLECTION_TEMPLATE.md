@@ -1,7 +1,7 @@
-# Reflection — "the process is the product"
+# Reflection Template — "the process is the product"
 
-A per-stage learning journal. Fill each section after running that stage; this is the real
-deliverable of the project.
+A per-stage learning journal template. This has not been filled in yet; complete each section
+after running that stage in the live DeepSeek API + CUDA GPU loop.
 
 ## Generate
 What I learned about building realistic, self-consistent synthetic data and why determinism matters.

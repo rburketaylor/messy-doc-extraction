@@ -19,6 +19,7 @@ from scipy.optimize import linear_sum_assignment
 
 from doc_extract import canon, config
 from doc_extract.jsonl import load_jsonl, sidecar_manifest_path, write_stage_manifest
+from doc_extract.prepare import format_extraction_prompt
 from doc_extract.prompting import format_prompt_for_generation
 from doc_extract.schema import FIELD_TYPE_REGISTRY, INVOICE_JSON_SCHEMA, SCHEMA_VERSION
 
@@ -353,8 +354,12 @@ def generate(model, processor, prompts, max_new_tokens):
 def load_records(test_file):
     prompts, golds = [], []
     for rec in load_jsonl(test_file):
-        prompts.append(rec["prompt"])
-        golds.append(json.loads(rec["completion"]))
+        if "prompt" in rec and "completion" in rec:
+            prompts.append(rec["prompt"])
+            golds.append(json.loads(rec["completion"]))
+            continue
+        prompts.append(format_extraction_prompt(str(rec["dirty_text"])))
+        golds.append(rec["clean_json"])
     return prompts, golds
 
 

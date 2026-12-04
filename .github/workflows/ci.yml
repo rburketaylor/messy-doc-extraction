@@ -18,3 +18,5 @@ jobs:
         run: python -m pip install -e ".[dev]"
       - name: Lint and fast tests
         run: make check
+      - name: Smoke checks
+        run: make doctor && make sample-data SAMPLE_DOCS=5

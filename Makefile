@@ -21,7 +21,7 @@ EXTRACT_MODEL ?= LiquidAI/LFM2.5-VL-1.6B-Extract
 
 venv:
 	$(PY) -m venv .venv
-	@echo "Run: source .venv/bin/activate && pip install -e .[dev]"
+	@echo "Run: source .venv/bin/activate && pip install -e '.[dev]'"
 
 check: lint test
 
@@ -64,8 +64,8 @@ train: prepare
 evaluate: train
 	$(DOC_EXTRACT) evaluate
 
-baseline: prepare
-	$(DOC_EXTRACT) baseline
+baseline: active-data
+	$(DOC_EXTRACT) baseline --test-file data/active/test_gold.jsonl
 
 all: data prepare train evaluate
 
